@@ -1,0 +1,519 @@
+---
+import Layout from "../layouts/Layout.astro";
+import {
+	Trees,
+	Zap,
+	UserRoundPen,
+	ShieldCheck,
+	ChevronRight,
+	MessageCircle,
+	CheckCircle2,
+	Calendar,
+	ArrowRight,
+} from "lucide-react";
+---
+
+<Layout title="Inicio">
+	<!-- Navbar -->
+	<nav class="h-20 flex items-center absolute w-full z-50">
+		<div
+			class="max-w-7xl mx-auto px-6 w-full flex justify-between items-center"
+		>
+			<div
+				class="font-display font-bold text-xl uppercase tracking-tighter text-white mix-blend-difference"
+			>
+				Lopez Creaciones
+			</div>
+			<div
+				class="hidden md:flex gap-8 text-[11px] uppercase tracking-[0.3em] font-medium text-white mix-blend-difference"
+			>
+				<a href="#diferencia" class="hover:text-roble transition-colors"
+					>Diferencia</a
+				>
+				<a href="#productos" class="hover:text-roble transition-colors"
+					>Catálogo</a
+				>
+				<a href="#proceso" class="hover:text-roble transition-colors"
+					>Proceso</a
+				>
+				<a href="#contacto" class="hover:text-roble transition-colors"
+					>Contacto</a
+				>
+			</div>
+		</div>
+	</nav>
+
+	<main>
+		<!-- Hero Section with Background Video -->
+		<section
+			class="relative min-h-screen flex flex-col items-center justify-start text-center overflow-hidden"
+		>
+			<video
+				src="/hero-bg.mp4"
+				autoplay
+				loop
+				muted
+				playsinline
+				class="absolute inset-0 w-full h-full object-cover"></video>
+			<!-- High-end dark overlay with gradient -->
+			<div
+				class="absolute inset-0 bg-gradient-to-b from-nogal/60 via-nogal/40 to-hueso"
+			>
+			</div>
+
+			<div class="relative z-10 px-6 pt-32 md:pt-20 pb-20">
+				<span
+					class="inline-block text-hueso/80 text-[11px] uppercase tracking-[0.4em] mb-6 font-medium animate-fade-in"
+					>Artesanía de Precisión</span
+				>
+				<h1
+					class="text-hueso font-display text-4xl md:text-7xl lg:text-8xl max-w-5xl mb-8 leading-[1.05] font-semibold tracking-tight mx-auto text-balance"
+				>
+					Artesanía en madera
+				</h1>
+				<p
+					class="text-hueso/90 text-lg md:text-xl max-w-2xl mb-12 font-sans font-light leading-relaxed mx-auto italic text-balance"
+				>
+					"Diseño que se toca. Historias grabadas en madera."
+				</p>
+				<div
+					class="flex flex-col md:flex-row gap-6 justify-center items-center"
+				>
+					<a
+						href="https://wa.me/something"
+						class="btn-secondary-solid !bg-hueso !text-nogal hover:!bg-roble hover:!text-hueso group flex items-center gap-3"
+					>
+						Personaliza tu pieza <MessageCircle
+							size={18}
+							className="group-hover:scale-110 transition-transform"
+						/>
+					</a>
+				</div>
+				<div
+					class="mt-20 flex flex-wrap justify-center gap-x-12 gap-y-4"
+				>
+					<div
+						class="flex items-center gap-3 text-nogal text-[10px] uppercase tracking-[0.25em]"
+					>
+						<CheckCircle2 size={14} /> Hecho en España
+					</div>
+					<div
+						class="flex items-center gap-3 text-nogal text-[10px] uppercase tracking-[0.25em]"
+					>
+						<CheckCircle2 size={14} /> Envíos Nacionales
+					</div>
+					<div
+						class="flex items-center gap-3 text-nogal text-[10px] uppercase tracking-[0.25em]"
+					>
+						<CheckCircle2 size={14} /> Personalización Real
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Sección 1 — Diferencia -->
+		<section id="diferencia" class="section-padding bg-hueso">
+			<div class="max-w-7xl mx-auto px-6">
+				<div class="grid lg:grid-cols-2 gap-24 items-start">
+					<div>
+						<span
+							class="text-roble text-xs uppercase tracking-[0.3em] font-bold mb-4 block"
+							>Filosofía</span
+						>
+						<h2
+							class="text-4xl md:text-5xl lg:text-6xl mb-8 leading-tight"
+						>
+							No es solo madera. Es tu historia grabada.
+						</h2>
+						<p class="text-xl text-nogal/70 mb-12 leading-relaxed">
+							Unimos la <strong>calidez de lo artesanal</strong> con
+							la <strong
+								>precisión del diseño contemporáneo</strong
+							>. No fabricamos en serie: diseñamos cada pieza para
+							que tenga sentido.
+						</p>
+					</div>
+					<div class="space-y-16">
+						{
+							[
+								{
+									icon: Trees,
+									title: "Madera Seleccionada",
+									desc: "Vetas elegidas específicamente para cada grabado.",
+								},
+								{
+									icon: Zap,
+									title: "Precisión Láser",
+									desc: "Detalles milimétricos que capturan cada curva de tu idea.",
+								},
+								{
+									icon: UserRoundPen,
+									title: "Personalización Total",
+									desc: "Nombres, fechas o logotipos. Tú imaginas, nosotros grabamos.",
+								},
+								{
+									icon: ShieldCheck,
+									title: "Calidad Duradera",
+									desc: "Piezas atemporales diseñadas para resistir el paso del tiempo.",
+								},
+							].map((item, idx) => (
+								<div class="flex gap-8 group">
+									<div class="w-14 h-14 bg-lino flex items-center justify-center rounded-full shrink-0 group-hover:bg-nogal group-hover:text-hueso transition-colors duration-500">
+										<item.icon
+											size={24}
+											strokeWidth={1.5}
+										/>
+									</div>
+									<div>
+										<h4 class="font-display font-semibold text-xl mb-3 tracking-snug">
+											{item.title}
+										</h4>
+										<p class="text-nogal/60 leading-relaxed font-light">
+											{item.desc}
+										</p>
+									</div>
+								</div>
+							))
+						}
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Sección 2 — Para quién es -->
+		<section class="section-padding bg-lino">
+			<div class="max-w-7xl mx-auto px-6">
+				<div class="text-center mb-20">
+					<span
+						class="text-roble text-xs uppercase tracking-[0.3em] font-bold mb-4 block"
+						>Propósito</span
+					>
+					<h2 class="text-3xl md:text-5xl">
+						Diseñado para personas que<br />cuidan los detalles
+					</h2>
+				</div>
+				<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-1">
+					{
+						[
+							"Buscas algo único, no genérico",
+							"Valoras el diseño limpio y atemporal",
+							"Quieres regalar con intención y significado",
+							"Necesitas personalización sin complicaciones",
+						].map((item, i) => (
+							<div class="bg-hueso p-12 flex flex-col justify-between aspect-square group hover:bg-nogal transition-colors duration-700">
+								<span class="font-display text-5xl text-roble/30 group-hover:text-roble/20">
+									0{i + 1}
+								</span>
+								<p class="font-display font-medium text-lg leading-snug group-hover:text-hueso">
+									{item}
+								</p>
+							</div>
+						))
+					}
+				</div>
+				<div class="mt-16 text-center">
+					<p
+						class="text-xs uppercase tracking-[0.2em] text-nogal/40 border-t border-nogal/10 pt-8 inline-block"
+					>
+						Especialistas en detalles corporativos y eventos con
+						identidad propia
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- Sección 3 — Qué puedes crear -->
+		<section id="productos" class="section-padding bg-hueso">
+			<div class="max-w-7xl mx-auto px-6">
+				<div
+					class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8"
+				>
+					<div class="max-w-2xl">
+						<span
+							class="text-roble text-xs uppercase tracking-[0.3em] font-bold mb-4 block"
+							>Catálogo Curado</span
+						>
+						<h2 class="text-4xl md:text-5xl">Piezas con alma</h2>
+					</div>
+					<a
+						href="#contacto"
+						class="text-xs uppercase tracking-[0.2em] font-bold text-nogal flex items-center gap-2 hover:gap-4 transition-all pb-1 border-b border-nogal whitespace-nowrap"
+					>
+						Ver galería completa <ArrowRight size={14} />
+					</a>
+				</div>
+				<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-12">
+					{
+						[
+							{
+								title: "Relojes Geométricos",
+								category: "Decoración",
+							},
+							{
+								title: "Placas de Nacimiento",
+								category: "Recuerdos",
+							},
+							{
+								title: "Accesorios Pet-Friendly",
+								category: "Detalles",
+							},
+							{
+								title: "Colecciones Navideñas",
+								category: "Ediciones Especiales",
+							},
+							{
+								title: "Señalética de Autor",
+								category: "Negocios",
+							},
+						].map((product) => (
+							<div class="card-product group cursor-pointer">
+								<div class="aspect-[1/1] bg-lino mb-6 rounded-sm overflow-hidden relative">
+									<div class="absolute inset-0 bg-nogal opacity-0 group-hover:opacity-5 transition-opacity" />
+									<div class="w-full h-full flex items-center justify-center opacity-20 filter grayscale">
+										<Trees size={64} strokeWidth={0.5} />
+									</div>
+								</div>
+								<span class="text-[10px] uppercase tracking-[0.2em] text-roble mb-2 block font-bold">
+									{product.category}
+								</span>
+								<h3 class="text-xl font-display group-hover:text-roble transition-colors">
+									{product.title}
+								</h3>
+							</div>
+						))
+					}
+					<div
+						class="bg-nogal p-12 flex flex-col justify-center items-center text-center text-hueso rounded-sm"
+					>
+						<h3 class="text-2xl font-display mb-6">
+							¿Tienes un proyecto especial?
+						</h3>
+						<p class="text-sm text-hueso/70 mb-8 font-light">
+							Cuéntanos tu idea y estudiaremos la mejor manera de
+							grabarla en madera.
+						</p>
+						<a
+							href="#contacto"
+							class="text-xs uppercase tracking-[0.2em] font-medium border-b border-hueso/30 pb-1 hover:text-roble hover:border-roble transition-all"
+							>Consultar</a
+						>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Sección 4 — Nuestro proceso -->
+		<section id="proceso" class="section-padding bg-nogal text-hueso">
+			<div class="max-w-7xl mx-auto px-6">
+				<div class="text-center mb-24">
+					<span
+						class="text-roble text-xs uppercase tracking-[0.3em] font-bold mb-4 block"
+						>El Método</span
+					>
+					<h2 class="text-4xl md:text-5xl">Artesanía con rigor</h2>
+				</div>
+				<div class="grid md:grid-cols-4 gap-12 relative">
+					{
+						[
+							{
+								step: "01",
+								title: "Idea",
+								desc: "Tú nos cuentas la visión de tu pieza personalizada.",
+							},
+							{
+								step: "02",
+								title: "Diseño",
+								desc: "Digitalizamos y adaptamos el arte para el grabado.",
+							},
+							{
+								step: "03",
+								title: "Taller",
+								desc: "Grabamos con tecnología láser de alta precisión.",
+							},
+							{
+								step: "04",
+								title: "Envío",
+								desc: "Revisión final y protección para el transporte.",
+							},
+						].map((item, idx) => (
+							<div class="flex flex-col items-center text-center relative group">
+								<div class="w-20 h-20 border border-roble/40 text-roble rounded-full flex items-center justify-center mb-8 font-display text-xl transition-all duration-500 group-hover:bg-roble group-hover:text-nogal">
+									{item.step}
+								</div>
+								<h3 class="font-display font-semibold uppercase tracking-widest text-sm mb-4">
+									{item.title}
+								</h3>
+								<p class="text-[13px] text-hueso/50 px-4 leading-relaxed font-light">
+									{item.desc}
+								</p>
+								{idx < 3 && (
+									<div class="hidden lg:block absolute top-10 left-[70%] w-full h-[1px] bg-roble/20 z-0" />
+								)}
+							</div>
+						))
+					}
+				</div>
+				<div class="mt-24 text-center">
+					<p
+						class="text-2xl font-display italic text-hueso/80 max-w-2xl mx-auto leading-relaxed"
+					>
+						"Hablas directamente con nosotros. Sin esperas, sin
+						formularios genéricos."
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- Sección 5 — La belleza de lo natural -->
+		<section class="section-padding bg-hueso border-y border-nogal/5">
+			<div class="max-w-3xl mx-auto text-center">
+				<h2
+					class="text-3xl md:text-4xl mb-12 italic font-light tracking-tight"
+				>
+					"Ninguna pieza es igual a otra. Cada veta cuenta una
+					historia."
+				</h2>
+				<div class="flex flex-wrap justify-center gap-x-16 gap-y-8">
+					{
+						["Pátina Natural", "Autenticidad", "Diseño Único"].map(
+							(tag) => (
+								<div class="flex items-center gap-3 text-[10px] uppercase tracking-[0.3em] text-roble font-bold">
+									<div class="w-1 h-1 bg-roble rounded-full" />{" "}
+									{tag}
+								</div>
+							),
+						)
+					}
+				</div>
+			</div>
+		</section>
+
+		<!-- Sección 7 — CTA Final -->
+		<section
+			id="contacto"
+			class="section-padding bg-white relative overflow-hidden"
+		>
+			<div class="absolute inset-0 bg-lino/20 opacity-50"></div>
+			<div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+				<span
+					class="text-roble text-xs uppercase tracking-[0.4em] font-bold mb-8 block"
+					>Proyectos a medida</span
+				>
+				<h2 class="text-5xl md:text-7xl mb-10 leading-[1.1]">
+					Empecemos a<br />crear juntos
+				</h2>
+				<p
+					class="text-xl text-nogal/60 mb-16 max-w-xl mx-auto font-light leading-relaxed"
+				>
+					Dinos qué tienes en mente y la convertimos en una pieza de
+					madera exclusiva para ti o tu empresa.
+				</p>
+				<a
+					href="https://wa.me/something"
+					class="btn-secondary-solid inline-flex items-center gap-4 group"
+				>
+					Escribir por WhatsApp <ChevronRight
+						size={18}
+						className="group-hover:translate-x-2 transition-transform"
+					/>
+				</a>
+				<p
+					class="mt-8 text-[11px] uppercase tracking-[0.2em] text-nogal/40"
+				>
+					Te asesoramos sin compromiso de Lunes a Viernes
+				</p>
+			</div>
+		</section>
+	</main>
+
+	<footer class="bg-nogal text-hueso pt-24 pb-12 px-6 overflow-hidden">
+		<div class="max-w-7xl mx-auto">
+			<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-16 mb-24">
+				<div class="lg:col-span-2">
+					<div
+						class="font-display font-bold text-2xl mb-8 tracking-tighter uppercase"
+					>
+						LOPEZ CREACIONES
+					</div>
+					<p
+						class="text-hueso/40 max-w-sm text-sm leading-relaxed mb-8"
+					>
+						Artesanía contemporánea y diseño de precisión en madera
+						natural. Cada pieza es un tributo a la naturaleza y a
+						las historias que grabamos en ella.
+					</p>
+					<div class="flex gap-4">
+						<div
+							class="w-10 h-10 border border-hueso/10 rounded-full flex items-center justify-center hover:bg-hueso hover:text-nogal transition-colors cursor-pointer text-xs"
+						>
+							IG
+						</div>
+						<div
+							class="w-10 h-10 border border-hueso/10 rounded-full flex items-center justify-center hover:bg-hueso hover:text-nogal transition-colors cursor-pointer text-xs"
+						>
+							FB
+						</div>
+					</div>
+				</div>
+				<div>
+					<h4
+						class="text-xs uppercase tracking-[0.3em] font-bold text-roble mb-8"
+					>
+						Servicios
+					</h4>
+					<ul class="space-y-4 text-sm text-hueso/60">
+						<li>Personalización Láser</li>
+						<li>Detalles Corporativos</li>
+						<li>Diseño Decorativo</li>
+						<li>Ediciones Limitadas</li>
+					</ul>
+				</div>
+				<div>
+					<h4
+						class="text-xs uppercase tracking-[0.3em] font-bold text-roble mb-8"
+					>
+						Contacto
+					</h4>
+					<ul class="space-y-4 text-sm text-hueso/60">
+						<li>WhatsApp Directo</li>
+						<li>info@lopezcreaciones.com</li>
+						<li>España / Europa</li>
+					</ul>
+				</div>
+			</div>
+
+			<div
+				class="flex flex-col md:flex-row justify-between items-center gap-8 pt-12 border-t border-hueso/5 text-[10px] uppercase tracking-[0.2em] text-hueso/30"
+			>
+				<p>
+					&copy; {new Date().getFullYear()} Lopez Creaciones. Todos los
+					derechos reservados.
+				</p>
+				<div class="flex gap-8">
+					<a href="#" class="hover:text-hueso transition-colors"
+						>Aviso Legal</a
+					>
+					<a href="#" class="hover:text-hueso transition-colors"
+						>Privacidad</a
+					>
+				</div>
+			</div>
+		</div>
+	</footer>
+</Layout>
+
+<style>
+	@keyframes fade-in {
+		from {
+			opacity: 0;
+			transform: translateY(10px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+	.animate-fade-in {
+		animation: fade-in 1s ease-out forwards;
+	}
+</style>

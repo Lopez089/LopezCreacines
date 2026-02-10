@@ -1,0 +1,143 @@
+{
+    "meta": {
+        "project_name": "Antigravity",
+        "version": "1.0.0",
+        "description": "Design system based on organic minimalist e-commerce aesthetics with custom earth-tone palette."
+    },
+    "brand_palette": {
+        "primary": {
+            "main": "#5D473A",
+            "name": "Nogal",
+            "usage": "Headings, Main Text, Logo, Primary Actions, High Contrast Borders"
+        },
+        "background": {
+            "default": "#FDFBF8",
+            "name": "Hueso",
+            "usage": "Main Page Background, Card Backgrounds"
+        },
+        "surface": {
+            "default": "#F4EEE4",
+            "name": "Lino",
+            "usage": "Hero Section Background, Footer, Alternating Sections, Banners"
+        },
+        "accent": {
+            "main": "#A38C7A",
+            "name": "Roble",
+            "usage": "Decorative Elements (Wavy Banner), Hover States, Price Tags, Icons"
+        },
+        "neutral": {
+            "main": "#B3ABA2",
+            "name": "Ceniza",
+            "usage": "Subtle Borders, Placeholder Text, Secondary Icons, Dividers"
+        }
+    },
+    "typography": {
+        "font_family": {
+            "sans": [
+                "Manrope",
+                "Inter",
+                "system-ui",
+                "sans-serif"
+            ],
+            "display": [
+                "Manrope",
+                "Inter",
+                "sans-serif"
+            ]
+        },
+        "weights": {
+            "regular": 400,
+            "medium": 500,
+            "semibold": 600
+        },
+        "sizes": {
+            "display": {
+                "desktop": "3.5rem",
+                "mobile": "2.5rem",
+                "line_height": "1.1"
+            },
+            "h1": {
+                "desktop": "2.5rem",
+                "mobile": "2rem",
+                "line_height": "1.2"
+            },
+            "h2": {
+                "desktop": "2rem",
+                "mobile": "1.75rem",
+                "line_height": "1.3"
+            },
+            "h3": {
+                "desktop": "1.5rem",
+                "mobile": "1.25rem",
+                "line_height": "1.4"
+            },
+            "body": {
+                "desktop": "1rem",
+                "mobile": "1rem",
+                "line_height": "1.6"
+            },
+            "caption": {
+                "desktop": "0.875rem",
+                "mobile": "0.875rem",
+                "line_height": "1.5"
+            }
+        }
+    },
+    "spacing": {
+        "scale": {
+            "xs": "4px",
+            "sm": "8px",
+            "md": "16px",
+            "lg": "24px",
+            "xl": "32px",
+            "2xl": "48px",
+            "3xl": "64px",
+            "section": "96px"
+        },
+        "layout": {
+            "container_max_width": "1280px",
+            "gutter": "24px"
+        }
+    },
+    "components": {
+        "buttons": {
+            "base_style": "uppercase tracking-wider text-sm font-medium transition-all duration-300",
+            "primary_ghost": {
+                "text": "#5D473A",
+                "border": "1px solid #5D473A",
+                "bg": "transparent",
+                "hover_bg": "#5D473A",
+                "hover_text": "#FDFBF8",
+                "radius": "0px"
+            },
+            "secondary_solid": {
+                "text": "#FDFBF8",
+                "bg": "#5D473A",
+                "hover_bg": "#A38C7A",
+                "radius": "0px"
+            }
+        },
+        "cards": {
+            "product": {
+                "bg": "transparent",
+                "image_aspect_ratio": "1/1",
+                "border": "none",
+                "hover_effect": "scale-105"
+            }
+        },
+        "navigation": {
+            "height": "80px",
+            "bg": "transparent",
+            "link_color": "#5D473A",
+            "link_hover": "#A38C7A"
+        },
+        "decorative": {
+            "wavy_banner": {
+                "fill": "#A38C7A",
+                "text_color": "#FDFBF8",
+                "height": "60px",
+                "style": "organic sine wave"
+            }
+        }
+    }
+}
