@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /_astro/ # Opcional: algunos prefieren no indexar hashes de assets
+Sitemap: https://lopezcreaciones.com/sitemap-index.xml

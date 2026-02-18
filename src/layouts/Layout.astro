@@ -1,23 +1,111 @@
 ---
-import '../styles/global.css';
+import "../styles/global.css";
 
 interface Props {
 	title: string;
 	description?: string;
+	canonicalURL?: string;
 }
 
-const { title, description = "Artesanía contemporánea personalizada en madera" } = Astro.props;
+const {
+	title,
+	description = "Artesanía contemporánea y personalizada en madera. Diseño de precisión con tecnología láser para piezas únicas, regalos corporativos y eventos especiales en España.",
+	canonicalURL = Astro.url.href,
+} = Astro.props;
+
+// JSON-LD Structured Data
+const jsonLd = {
+	"@context": "https://schema.org",
+	"@type": "LocalBusiness",
+	name: "Lopez Creaciones",
+	image: new URL("/logo.webp", Astro.url), // Should be og-image if available
+	"@id": Astro.site,
+	url: Astro.site,
+	telephone: "+34000000000",
+	address: {
+		"@type": "PostalAddress",
+		streetAddress: "N/A",
+		addressLocality: "España",
+		postalCode: "N/A",
+		addressCountry: "ES",
+	},
+	geo: {
+		"@type": "GeoCoordinates",
+		latitude: 40.416775,
+		longitude: -3.70379,
+	},
+	openingHoursSpecification: {
+		"@type": "OpeningHoursSpecification",
+		dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+		opens: "09:00",
+		closes: "20:00",
+	},
+	sameAs: [
+		"https://instagram.com/lopezcreaciones",
+		"https://facebook.com/lopezcreaciones",
+	],
+};
 ---
 
 <!doctype html>
 <html lang="es">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="description" content={description} />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="icon" type="image/x-icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
+
+		<!-- Security Features -->
+		<meta
+			http-equiv="Content-Security-Policy"
+			content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; video-src 'self'; font-src 'self' data:;"
+		/>
+		<meta name="theme-color" content="#4A3728" />
+
+		<!-- PWA -->
+		<link rel="manifest" href="/manifest.json" />
+		<link rel="apple-touch-icon" href="/favicon.ico" />
+
+		<!-- Resource Preloading -->
+		<link rel="preload" href="/hero-bg.mp4" as="video" type="video/mp4" />
+
+		<!-- Primary Meta Tags -->
 		<title>{title} | Lopez Creaciones</title>
+		<meta name="title" content={`${title} | Lopez Creaciones`} />
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonicalURL} />
+
+		<!-- Open Graph / Facebook -->
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={Astro.url} />
+		<meta property="og:title" content={`${title} | Lopez Creaciones`} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={new URL("/logo.webp", Astro.url)} />
+
+		<!-- Twitter -->
+		<meta property="twitter:card" content="summary_large_image" />
+		<meta property="twitter:url" content={Astro.url} />
+		<meta
+			property="twitter:title"
+			content={`${title} | Lopez Creaciones`}
+		/>
+		<meta property="twitter:description" content={description} />
+		<meta
+			property="twitter:image"
+			content={new URL("/logo.webp", Astro.url)}
+		/>
+
+		<!-- Structured Data -->
+		<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+		<!-- Progressive Web App Script -->
+		<script is:inline>
+			if ("serviceWorker" in navigator) {
+				window.addEventListener("load", () => {
+					navigator.serviceWorker.register("/sw.js");
+				});
+			}
+		</script>
 	</head>
 	<body class="min-h-screen">
 		<slot />

@@ -1,0 +1,181 @@
+---
+import Layout from "../layouts/Layout.astro";
+import {
+	Trees,
+	ArrowLeft,
+	Filter,
+	MessageCircle,
+	ChevronRight,
+} from "lucide-react";
+
+const categories = ["Todos", "Decoración", "Recuerdos", "Detalles", "Negocios"];
+
+const projects = [
+	{
+		title: "Reloj Geométrico Roble",
+		category: "Decoración",
+		image: "/gallery/reloj.jpg",
+		description: "Grabado de alta precisión en madera de roble macizo."
+	},
+	{
+		title: "Placa Natalicio Personalizada",
+		category: "Recuerdos",
+		image: "/gallery/placa.jpg",
+		description: "Un recuerdo eterno grabado con los detalles del nacimiento."
+	},
+	{
+		title: "Llaveros Corporativos",
+		category: "Negocios",
+		image: "/gallery/llaveros.jpg",
+		description: "Identidad de marca grabada en madera natural."
+	},
+	{
+		title: "Adornos Navideños",
+		category: "Detalles",
+		image: "/gallery/navidad.jpg",
+		description: "Pequeños detalles que hacen grandes momentos."
+	},
+	{
+		title: "Señalética para Restaurante",
+		category: "Negocios",
+		image: "/galeria/negocios.webp",
+		description: "Elegancia natural para espacios contemporáneos."
+	},
+	{
+		title: "Mapa Mundi Láser",
+		category: "Decoración",
+		image: "/gallery/mapa.jpg",
+		description: "Arte mural con relieve y detalle cartográfico."
+	}
+];
+---
+
+<Layout title="Galería de Proyectos" description="Explora nuestro catálogo completo de artesanía en madera. Piezas únicas, grabados de precisión y diseños personalizados.">
+	<header class="py-8 flex items-center bg-hueso border-b border-nogal/5 sticky top-0 z-50">
+		<nav class="max-w-7xl mx-auto px-6 w-full flex justify-between items-center">
+			<a href="/" class="flex items-center gap-2 group text-nogal font-medium text-sm uppercase tracking-widest">
+				<ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
+				Volver al inicio
+			</a>
+			<a href="/" class="block hover:opacity-80 transition-opacity">
+				<img src="/logo.webp" alt="Lopez Creaciones" class="h-32 w-auto" />
+			</a>
+		</nav>
+	</header>
+
+	<main class="bg-hueso min-h-screen">
+		<!-- Hero Galería -->
+		<section class="py-20 bg-lino/30">
+			<div class="max-w-7xl mx-auto px-6">
+				<span class="text-roble text-xs uppercase tracking-[0.3em] font-bold mb-4 block">Exposición</span>
+				<h1 class="text-5xl md:text-7xl font-display mb-8 leading-tight max-w-3xl">
+					Archivo de Historias Grabadas
+				</h1>
+				<p class="text-xl text-nogal/60 max-w-2xl leading-relaxed">
+					Explora nuestra selección de trabajos realizados. Cada pieza es el resultado de una colaboración única entre nuestra tecnología y tu visión.
+				</p>
+			</div>
+		</section>
+
+		<!-- Filtros y Grid -->
+		<section class="section-padding" id="galeria-content">
+			<div class="max-w-7xl mx-auto px-6">
+				<!-- Filtros (Visual únicamente por ahora, o con JS simple) -->
+				<div class="flex flex-wrap gap-4 mb-20 border-b border-nogal/10 pb-8">
+					<div class="flex items-center gap-3 mr-4 text-nogal/40 uppercase tracking-widest text-[10px] font-bold">
+						<Filter size={14} /> Filtrar por:
+					</div>
+					{categories.map((cat) => (
+						<button 
+							class="px-6 py-2 rounded-full border border-nogal/10 text-xs uppercase tracking-widest font-medium hover:bg-nogal hover:text-hueso transition-all cursor-pointer aria-pressed:bg-nogal aria-pressed:text-hueso"
+							aria-pressed={cat === "Todos"}
+						>
+							{cat}
+						</button>
+					))}
+				</div>
+
+				<!-- Grid de Proyectos -->
+				<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-12">
+					{projects.map((project) => (
+						<div class="group cursor-pointer">
+							<div class="aspect-4/5 bg-lino mb-8 overflow-hidden rounded-sm relative">
+								<!-- Simulación de imagen con icono si no hay assets -->
+								<div class="absolute inset-0 flex items-center justify-center opacity-10 group-hover:scale-110 transition-transform duration-700">
+									<Trees size={120} strokeWidth={0.5} />
+								</div>
+								<div class="absolute inset-0 bg-nogal/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-12 text-center text-hueso backdrop-blur-[2px]">
+									<p class="text-sm font-light leading-relaxed">
+										{project.description}
+									</p>
+								</div>
+							</div>
+							<div class="flex justify-between items-start">
+								<div>
+									<span class="text-[10px] uppercase tracking-[0.2em] text-roble mb-2 block font-bold">
+										{project.category}
+									</span>
+									<h3 class="text-xl font-display group-hover:text-roble transition-colors">
+										{project.title}
+									</h3>
+								</div>
+								<div class="w-8 h-8 rounded-full border border-nogal/10 flex items-center justify-center group-hover:bg-nogal group-hover:text-hueso transition-colors">
+									<ChevronRight size={14} />
+								</div>
+							</div>
+						</div>
+					))}
+				</div>
+			</div>
+		</section>
+
+		<!-- CTA Final -->
+		<section class="section-padding bg-nogal text-hueso">
+			<div class="max-w-4xl mx-auto px-6 text-center">
+				<h2 class="text-4xl md:text-5xl mb-10 font-display">¿Inspirado por alguna de estas piezas?</h2>
+				<p class="text-xl text-hueso/60 mb-12 font-light">
+					Todas nuestras creaciones se pueden adaptar a tus necesidades. Cuéntanos qué proyecto tienes en mente.
+				</p>
+				<a
+					href="https://wa.me/something"
+					class="btn-secondary-solid bg-hueso! text-nogal! hover:bg-roble! hover:text-hueso! inline-flex items-center gap-4 group"
+				>
+					Hablemos de tu idea <MessageCircle size={18} />
+				</a>
+			</div>
+		</section>
+	</main>
+
+	<footer class="bg-hueso border-t border-nogal/5 py-12 text-center">
+		<p class="text-[10px] uppercase tracking-[0.2em] text-nogal/40">
+			&copy; {new Date().getFullYear()} Lopez Creaciones. Artesanía Digital en Madera.
+		</p>
+	</footer>
+</Layout>
+
+<style>
+	/* Animación de entrada para los items de la galería */
+	.group {
+		opacity: 0;
+		animation: fadeInUp 0.8s ease-out forwards;
+	}
+
+	@keyframes fadeInUp {
+		from {
+			opacity: 0;
+			transform: translateY(20px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	/* Escalonar la animación de los items */
+	.group:nth-child(1) { animation-delay: 0.1s; }
+	.group:nth-child(2) { animation-delay: 0.2s; }
+	.group:nth-child(3) { animation-delay: 0.3s; }
+	.group:nth-child(4) { animation-delay: 0.4s; }
+	.group:nth-child(5) { animation-delay: 0.5s; }
+	.group:nth-child(6) { animation-delay: 0.6s; }
+</style>

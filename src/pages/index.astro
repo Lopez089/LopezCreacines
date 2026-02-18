@@ -14,16 +14,18 @@ import {
 ---
 
 <Layout title="Inicio">
-	<!-- Navbar -->
-	<nav class="h-20 flex items-center absolute w-full z-50">
-		<div
+	<header class="py-8 flex items-center absolute w-full z-50">
+		<nav
 			class="max-w-7xl mx-auto px-6 w-full flex justify-between items-center"
+			aria-label="Navegación principal"
 		>
-			<div
-				class="font-display font-bold text-xl uppercase tracking-tighter text-white mix-blend-difference"
-			>
-				Lopez Creaciones
-			</div>
+			<a href="/" class="block hover:opacity-80 transition-opacity">
+				<img
+					src="/logo.webp"
+					alt="Lopez Creaciones"
+					class="h-16 md:h-24 w-auto brightness-0 invert"
+				/>
+			</a>
 			<div
 				class="hidden md:flex gap-8 text-[11px] uppercase tracking-[0.3em] font-medium text-white mix-blend-difference"
 			>
@@ -36,17 +38,20 @@ import {
 				<a href="#proceso" class="hover:text-roble transition-colors"
 					>Proceso</a
 				>
+				<a href="/galeria" class="hover:text-roble transition-colors"
+					>Galería</a
+				>
 				<a href="#contacto" class="hover:text-roble transition-colors"
 					>Contacto</a
 				>
 			</div>
-		</div>
-	</nav>
+		</nav>
+	</header>
 
 	<main>
 		<!-- Hero Section with Background Video -->
 		<section
-			class="relative min-h-screen flex flex-col items-center justify-start text-center overflow-hidden"
+			class="relative min-h-screen flex flex-col items-center justify-center text-center overflow-hidden"
 		>
 			<video
 				src="/hero-bg.mp4"
@@ -61,7 +66,10 @@ import {
 			>
 			</div>
 
-			<div class="relative z-10 px-6 pt-32 md:pt-20 pb-20">
+			<div
+				style="height: 100vh; display: flex; justify-content: center; flex-direction: column;"
+				class="py-8 relative z-10 px-6 animate-fade-in items-center"
+			>
 				<span
 					class="inline-block text-hueso/80 text-[11px] uppercase tracking-[0.4em] mb-6 font-medium animate-fade-in"
 					>Artesanía de Precisión</span
@@ -82,10 +90,12 @@ import {
 					<a
 						href="https://wa.me/something"
 						class="btn-secondary-solid !bg-hueso !text-nogal hover:!bg-roble hover:!text-hueso group flex items-center gap-3"
+						aria-label="Personaliza tu pieza por WhatsApp"
 					>
 						Personaliza tu pieza <MessageCircle
 							size={18}
 							className="group-hover:scale-110 transition-transform"
+							aria-hidden="true"
 						/>
 					</a>
 				</div>
@@ -95,17 +105,18 @@ import {
 					<div
 						class="flex items-center gap-3 text-nogal text-[10px] uppercase tracking-[0.25em]"
 					>
-						<CheckCircle2 size={14} /> Hecho en España
+						<CheckCircle2 size={14} aria-hidden="true" /> Hecho en España
 					</div>
 					<div
 						class="flex items-center gap-3 text-nogal text-[10px] uppercase tracking-[0.25em]"
 					>
-						<CheckCircle2 size={14} /> Envíos Nacionales
+						<CheckCircle2 size={14} aria-hidden="true" /> Envíos Nacionales
 					</div>
 					<div
 						class="flex items-center gap-3 text-nogal text-[10px] uppercase tracking-[0.25em]"
 					>
-						<CheckCircle2 size={14} /> Personalización Real
+						<CheckCircle2 size={14} aria-hidden="true" /> Personalización
+						Real
 					</div>
 				</div>
 			</div>
@@ -165,9 +176,9 @@ import {
 										/>
 									</div>
 									<div>
-										<h4 class="font-display font-semibold text-xl mb-3 tracking-snug">
+										<h3 class="font-display font-semibold text-xl mb-3 tracking-snug">
 											{item.title}
-										</h4>
+										</h3>
 										<p class="text-nogal/60 leading-relaxed font-light">
 											{item.desc}
 										</p>
@@ -231,16 +242,16 @@ import {
 					<div class="max-w-2xl">
 						<span
 							class="text-roble text-xs uppercase tracking-[0.3em] font-bold mb-4 block"
-							>Catálogo Curado</span
+							>Catálogo</span
 						>
 						<h2 class="text-4xl md:text-5xl">Piezas con alma</h2>
 					</div>
-					<a
-						href="#contacto"
+					<!-- <a
+						href="/galeria"
 						class="text-xs uppercase tracking-[0.2em] font-bold text-nogal flex items-center gap-2 hover:gap-4 transition-all pb-1 border-b border-nogal whitespace-nowrap"
 					>
 						Ver galería completa <ArrowRight size={14} />
-					</a>
+					</a> -->
 				</div>
 				<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-12">
 					{
@@ -264,14 +275,26 @@ import {
 							{
 								title: "Señalética de Autor",
 								category: "Negocios",
+								image: "/galeria/negocios.webp",
 							},
 						].map((product) => (
 							<div class="card-product group cursor-pointer">
 								<div class="aspect-[1/1] bg-lino mb-6 rounded-sm overflow-hidden relative">
 									<div class="absolute inset-0 bg-nogal opacity-0 group-hover:opacity-5 transition-opacity" />
-									<div class="w-full h-full flex items-center justify-center opacity-20 filter grayscale">
-										<Trees size={64} strokeWidth={0.5} />
-									</div>
+									{product.image ? (
+										<img
+											src={product.image}
+											alt={product.title}
+											class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+										/>
+									) : (
+										<div class="w-full h-full flex items-center justify-center opacity-20 filter grayscale">
+											<Trees
+												size={64}
+												strokeWidth={0.5}
+											/>
+										</div>
+									)}
 								</div>
 								<span class="text-[10px] uppercase tracking-[0.2em] text-roble mb-2 block font-bold">
 									{product.category}
@@ -391,19 +414,32 @@ import {
 		<!-- Sección 7 — CTA Final -->
 		<section
 			id="contacto"
-			class="section-padding bg-white relative overflow-hidden"
+			class="section-padding relative overflow-hidden text-hueso"
 		>
-			<div class="absolute inset-0 bg-lino/20 opacity-50"></div>
+			<!-- Background Image -->
+			<div class="absolute inset-0 z-0">
+				<img
+					src="/cta.webp"
+					alt="Fondo de contacto"
+					class="w-full h-full object-cover"
+				/>
+				<!-- Dark Overlay for legibility -->
+				<div
+					class="absolute inset-0 bg-nogal/70 backdrop-blur-[2px] bg-gradient-to-r from-nogal/80 to-nogal/40"
+				>
+				</div>
+			</div>
+
 			<div class="max-w-4xl mx-auto px-6 text-center relative z-10">
 				<span
 					class="text-roble text-xs uppercase tracking-[0.4em] font-bold mb-8 block"
 					>Proyectos a medida</span
 				>
-				<h2 class="text-5xl md:text-7xl mb-10 leading-[1.1]">
+				<h2 class="text-5xl md:text-7xl mb-10 leading-[1.1] text-hueso">
 					Empecemos a<br />crear juntos
 				</h2>
 				<p
-					class="text-xl text-nogal/60 mb-16 max-w-xl mx-auto font-light leading-relaxed"
+					class="text-xl text-hueso/80 mb-16 max-w-xl mx-auto font-light leading-relaxed"
 				>
 					Dinos qué tienes en mente y la convertimos en una pieza de
 					madera exclusiva para ti o tu empresa.
@@ -430,10 +466,12 @@ import {
 		<div class="max-w-7xl mx-auto">
 			<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-16 mb-24">
 				<div class="lg:col-span-2">
-					<div
-						class="font-display font-bold text-2xl mb-8 tracking-tighter uppercase"
-					>
-						LOPEZ CREACIONES
+					<div class="mb-8">
+						<img
+							src="/logo.webp"
+							alt="Lopez Creaciones"
+							class="h-40 w-auto brightness-0 invert"
+						/>
 					</div>
 					<p
 						class="text-hueso/40 max-w-sm text-sm leading-relaxed mb-8"
@@ -443,24 +481,28 @@ import {
 						las historias que grabamos en ella.
 					</p>
 					<div class="flex gap-4">
-						<div
+						<a
+							href="#"
 							class="w-10 h-10 border border-hueso/10 rounded-full flex items-center justify-center hover:bg-hueso hover:text-nogal transition-colors cursor-pointer text-xs"
+							aria-label="Síguenos en Instagram"
 						>
 							IG
-						</div>
-						<div
+						</a>
+						<a
+							href="#"
 							class="w-10 h-10 border border-hueso/10 rounded-full flex items-center justify-center hover:bg-hueso hover:text-nogal transition-colors cursor-pointer text-xs"
+							aria-label="Síguenos en Facebook"
 						>
 							FB
-						</div>
+						</a>
 					</div>
 				</div>
 				<div>
-					<h4
+					<h3
 						class="text-xs uppercase tracking-[0.3em] font-bold text-roble mb-8"
 					>
 						Servicios
-					</h4>
+					</h3>
 					<ul class="space-y-4 text-sm text-hueso/60">
 						<li>Personalización Láser</li>
 						<li>Detalles Corporativos</li>
@@ -469,11 +511,11 @@ import {
 					</ul>
 				</div>
 				<div>
-					<h4
+					<h3
 						class="text-xs uppercase tracking-[0.3em] font-bold text-roble mb-8"
 					>
 						Contacto
-					</h4>
+					</h3>
 					<ul class="space-y-4 text-sm text-hueso/60">
 						<li>WhatsApp Directo</li>
 						<li>info@lopezcreaciones.com</li>

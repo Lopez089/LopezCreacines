@@ -1,0 +1,27 @@
+{
+    "name": "Lopez Creaciones | Artesanía en Madera",
+    "short_name": "LopezCreaciones",
+    "description": "Artesanía contemporánea personalizada en madera. Diseño de precisión con tecnología láser para piezas únicas y eventos.",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#F8F5F2",
+    "theme_color": "#4A3728",
+    "icons": [
+        {
+            "src": "/favicon.ico",
+            "sizes": "any",
+            "type": "image/x-icon",
+            "purpose": "any"
+        },
+        {
+            "src": "/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}
